@@ -1198,50 +1198,67 @@
         </div>
     </div>
 
-    <!-- Visitor Suggestions & Recommendations Section -->
-    <section id="feedback" class="py-16 bg-stone-50 border-t border-slate-200">
+    <!-- Visitor Suggestions & Recommendations (Minimized Connection Trigger + Expandable Form) -->
+    <section id="feedback" class="py-8 bg-stone-50 border-t border-slate-200">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-8">
-                <h2 class="text-xs font-bold text-slate-500 tracking-widest uppercase">Visitor Feedback</h2>
-                <p class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-2">Suggestions &amp; Recommendations</p>
-                <p class="text-sm text-slate-600 mt-2">
-                    Visiting from academia, industry, or defense R&amp;D? Share a suggestion, recommendation, or collaboration note directly.
-                </p>
-            </div>
+            <button type="button" onclick="toggleFeedbackPanel()" id="feedbackToggleBtn" class="w-full bg-white hover:border-slate-400 border border-slate-200 rounded-2xl px-5 py-4 shadow-sm flex items-center justify-between gap-4 text-left transition group">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <span class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 group-hover:bg-slate-800 group-hover:text-white flex items-center justify-center text-base shrink-0 transition">
+                        <i class="fa-solid fa-handshake"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <h2 class="text-sm sm:text-base font-bold text-slate-800 truncate">Connect &bull; Suggestions &amp; Recommendations</h2>
+                        <p class="text-xs text-slate-500 truncate mt-0.5">Click to share a suggestion, recommendation, or collaboration note.</p>
+                    </div>
+                </div>
+                <span id="feedbackToggleIcon" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200 shrink-0 flex items-center gap-1.5">
+                    <span>Open</span>
+                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                </span>
+            </button>
 
-            <form id="visitorFeedbackForm" onsubmit="submitVisitorFeedback(event)" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div id="feedbackDrawer" class="hidden mt-4">
+                <form id="visitorFeedbackForm" onsubmit="submitVisitorFeedback(event)" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm space-y-4">
                     <div>
-                        <label for="visitorName" class="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
-                        <input id="visitorName" type="text" required placeholder="e.g., Dr. A. Sharma" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-slate-600">
+                        <span class="text-[11px] font-bold text-slate-500 tracking-widest uppercase">Visitor Feedback</span>
+                        <h3 class="text-xl font-extrabold text-slate-800 mt-0.5">Suggestions &amp; Recommendations</h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            Visiting from academia, industry, or defense R&amp;D? Share a suggestion, recommendation, or collaboration note directly.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="visitorName" class="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
+                            <input id="visitorName" type="text" required placeholder="e.g., Dr. A. Sharma" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-slate-600">
+                        </div>
+                        <div>
+                            <label for="visitorOrg" class="block text-xs font-semibold text-slate-700 mb-1">Affiliation / Role</label>
+                            <input id="visitorOrg" type="text" placeholder="e.g., IIT Delhi / Aerospace R&amp;D" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-slate-600">
+                        </div>
+                        <div>
+                            <label for="visitorType" class="block text-xs font-semibold text-slate-700 mb-1">Note Type</label>
+                            <select id="visitorType" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 bg-white focus:outline-none focus:border-slate-600">
+                                <option value="Suggestion">Suggestion</option>
+                                <option value="Recommendation">Recommendation</option>
+                                <option value="Research / Collaboration">Research / Collaboration</option>
+                            </select>
+                        </div>
                     </div>
                     <div>
-                        <label for="visitorOrg" class="block text-xs font-semibold text-slate-700 mb-1">Affiliation / Role</label>
-                        <input id="visitorOrg" type="text" placeholder="e.g., IIT Delhi / Aerospace R&amp;D" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-slate-600">
+                        <label for="visitorMessage" class="block text-xs font-semibold text-slate-700 mb-1">Message *</label>
+                        <textarea id="visitorMessage" rows="3" required placeholder="Write your suggestion, recommendation, or note..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-slate-600"></textarea>
                     </div>
-                    <div>
-                        <label for="visitorType" class="block text-xs font-semibold text-slate-700 mb-1">Note Type</label>
-                        <select id="visitorType" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 bg-white focus:outline-none focus:border-slate-600">
-                            <option value="Suggestion">Suggestion</option>
-                            <option value="Recommendation">Recommendation</option>
-                            <option value="Research / Collaboration">Research / Collaboration</option>
-                        </select>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                        <p id="visitorFeedbackStatus" class="text-xs text-slate-500">
+                            Opens your email app pre-filled to <span class="font-semibold text-slate-700">durgeshbanswar@gmail.com</span> (or posts in-page once connected to Formspree).
+                        </p>
+                        <button type="submit" id="visitorSubmitBtn" class="shrink-0 px-5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Send Note</span>
+                        </button>
                     </div>
-                </div>
-                <div>
-                    <label for="visitorMessage" class="block text-xs font-semibold text-slate-700 mb-1">Message *</label>
-                    <textarea id="visitorMessage" rows="3" required placeholder="Write your suggestion, recommendation, or note..." class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-slate-600"></textarea>
-                </div>
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                    <p id="visitorFeedbackStatus" class="text-xs text-slate-500">
-                        Opens your email app pre-filled to <span class="font-semibold text-slate-700">durgeshbanswar@gmail.com</span> (or posts in-page once connected to Formspree).
-                    </p>
-                    <button type="submit" id="visitorSubmitBtn" class="shrink-0 px-5 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-semibold transition inline-flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>Send Note</span>
-                    </button>
-                </div>
-            </form>
+                </form>
+            </div>
         </div>
     </section>
 
@@ -2007,6 +2024,22 @@
             panel.classList.toggle('hidden', !shouldOpen);
             if (shouldOpen) {
                 panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function toggleFeedbackPanel(forceOpen) {
+            const drawer = document.getElementById('feedbackDrawer');
+            const iconWrap = document.getElementById('feedbackToggleIcon');
+            if (!drawer) return;
+            const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : drawer.classList.contains('hidden');
+            drawer.classList.toggle('hidden', !shouldOpen);
+            if (iconWrap) {
+                iconWrap.innerHTML = shouldOpen
+                    ? '<span>Close</span><i class="fa-solid fa-chevron-up text-[10px]"></i>'
+                    : '<span>Open</span><i class="fa-solid fa-chevron-down text-[10px]"></i>';
+            }
+            if (shouldOpen) {
+                drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
 
