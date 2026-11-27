@@ -326,63 +326,94 @@
                 </p>
             </div>
 
-            <!-- Winding Road SVG Flow (Soft Slate Monochrome + Upcoming Horizon) -->
+            <!-- Ascending Inspiring Career Road SVG Flow -->
             <div class="hidden md:block mb-4">
-                <svg viewBox="0 -18 1120 180" class="w-full h-auto" aria-label="Career journey road and upcoming events">
-                    <!-- Subtle ground shadow -->
-                    <path d="M 48 76 C 115 76, 120 76, 165 76 C 275 76, 290 28, 345 28 C 405 28, 425 76, 530 76 C 635 76, 650 118, 705 118 C 765 118, 785 76, 880 76" fill="none" stroke="#cbd5e1" stroke-width="32" stroke-linecap="round" opacity="0.45" />
-                    <!-- Road shoulder / curb -->
-                    <path d="M 48 72 C 115 72, 120 72, 165 72 C 275 72, 290 24, 345 24 C 405 24, 425 72, 530 72 C 635 72, 650 114, 705 114 C 765 114, 785 72, 880 72" fill="none" stroke="#e2e8f0" stroke-width="28" stroke-linecap="round" />
-                    <!-- Road asphalt -->
-                    <path d="M 48 72 C 115 72, 120 72, 165 72 C 275 72, 290 24, 345 24 C 405 24, 425 72, 530 72 C 635 72, 650 114, 705 114 C 765 114, 785 72, 880 72" fill="none" stroke="#334155" stroke-width="20" stroke-linecap="round" />
-                    <!-- Center dashed lane divider -->
-                    <path d="M 48 72 C 115 72, 120 72, 165 72 C 275 72, 290 24, 345 24 C 405 24, 425 72, 530 72 C 635 72, 650 114, 705 114 C 765 114, 785 72, 880 72" fill="none" stroke="#f8fafc" stroke-width="2.4" stroke-dasharray="10 10" stroke-linecap="round" />
+                <svg viewBox="0 -10 1120 218" class="w-full h-auto" aria-label="Ascending career journey road and upcoming events">
+                    <defs>
+                        <linearGradient id="roadAsphaltGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#475569" />
+                            <stop offset="55%" stop-color="#334155" />
+                            <stop offset="100%" stop-color="#0f172a" />
+                        </linearGradient>
+                        <linearGradient id="skyHorizonGlow" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#f8fafc" stop-opacity="0" />
+                            <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.45" />
+                        </linearGradient>
+                    </defs>
 
-                    <!-- Future Dashed Horizon Continuation (03 -> Upcoming) -->
-                    <path d="M 880 72 C 935 72, 965 72, 1020 72" fill="none" stroke="#cbd5e1" stroke-width="22" stroke-linecap="round" opacity="0.55" />
-                    <path d="M 880 72 C 935 72, 965 72, 1020 72" fill="none" stroke="#64748b" stroke-width="14" stroke-dasharray="6 8" stroke-linecap="round" />
+                    <!-- Soft Ascending Elevation Backdrop -->
+                    <path d="M 30 180 L 1090 180 L 1090 15 Z" fill="url(#skyHorizonGlow)" />
+                    <line x1="40" y1="152" x2="1080" y2="152" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 6" />
+                    <line x1="200" y1="104" x2="1080" y2="104" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 6" />
+                    <line x1="450" y1="60" x2="1080" y2="60" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 6" />
 
-                    <!-- Foundation Callout -->
-                    <rect x="10" y="22" width="112" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
-                    <text x="66" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">B.Sc. DU (2013–16)</text>
+                    <!-- Road Ground Shadow -->
+                    <path d="M 65 156 C 130 156, 165 138, 225 138 C 285 138, 315 108, 365 108 C 425 108, 460 98, 520 98 C 590 98, 625 72, 685 72 C 750 72, 795 64, 855 64" fill="none" stroke="#cbd5e1" stroke-width="32" stroke-linecap="round" opacity="0.45" />
+                    <!-- Road Curb / Shoulder -->
+                    <path d="M 65 152 C 130 152, 165 134, 225 134 C 285 134, 315 104, 365 104 C 425 104, 460 94, 520 94 C 590 94, 625 68, 685 68 C 750 68, 795 60, 855 60" fill="none" stroke="#e2e8f0" stroke-width="28" stroke-linecap="round" />
+                    <!-- Main Ascending Road Asphalt -->
+                    <path d="M 65 152 C 130 152, 165 134, 225 134 C 285 134, 315 104, 365 104 C 425 104, 460 94, 520 94 C 590 94, 625 68, 685 68 C 750 68, 795 60, 855 60" fill="none" stroke="url(#roadAsphaltGrad)" stroke-width="20" stroke-linecap="round" />
+                    <!-- Center Dashed Lane Marking -->
+                    <path d="M 65 152 C 130 152, 165 134, 225 134 C 285 134, 315 104, 365 104 C 425 104, 460 94, 520 94 C 590 94, 625 68, 685 68 C 750 68, 795 60, 855 60" fill="none" stroke="#f8fafc" stroke-width="2.2" stroke-dasharray="9 9" stroke-linecap="round" />
 
-                    <!-- Stop 1 Node: IIT Dhanbad (Clickable) -->
+                    <!-- Future Horizon Dashed Ascent (03 -> Upcoming) -->
+                    <path d="M 855 60 C 925 60, 965 38, 1026 38" fill="none" stroke="#cbd5e1" stroke-width="22" stroke-linecap="round" opacity="0.5" />
+                    <path d="M 855 60 C 925 60, 965 38, 1026 38" fill="none" stroke="#64748b" stroke-width="13" stroke-dasharray="6 8" stroke-linecap="round" />
+
+                    <!-- Origin Dot: B.Sc. Physics (KMC DU) -->
+                    <g>
+                        <circle cx="65" cy="152" r="10" fill="#64748b" stroke="#ffffff" stroke-width="3" />
+                        <rect x="10" y="168" width="128" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                        <text x="74" y="182.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">B.Sc. Physics (DU &bull; 13–16)</text>
+                    </g>
+
+                    <!-- Stop 01 Node: M.Sc. IIT Dhanbad (Clickable) -->
                     <g onclick="selectJourney('msc')" class="cursor-pointer">
-                        <circle cx="165" cy="72" r="22" fill="#475569" stroke="#ffffff" stroke-width="4" />
-                        <text x="165" y="77" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">01</text>
+                        <circle cx="225" cy="134" r="21" fill="#475569" stroke="#ffffff" stroke-width="4" />
+                        <text x="225" y="139" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">01</text>
+                        <rect x="150" y="162" width="150" height="23" rx="11.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                        <text x="225" y="177" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">M.Sc. IIT (ISM) Dhanbad</text>
                     </g>
 
-                    <!-- Milestone Marker 1->2: SSPL DRDO -->
-                    <circle cx="345" cy="24" r="7" fill="#334155" stroke="#ffffff" stroke-width="2.5" />
-                    <rect x="270" y="-8" width="150" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
-                    <text x="345" y="6.5" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">SSPL DRDO &bull; MEMS Training</text>
+                    <!-- Milestone Dot 1->2: SSPL DRDO -->
+                    <g>
+                        <circle cx="365" cy="104" r="7.5" fill="#334155" stroke="#ffffff" stroke-width="2.5" />
+                        <rect x="292" y="66" width="146" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                        <text x="365" y="80.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">SSPL DRDO &bull; MEMS</text>
+                    </g>
 
-                    <!-- Stop 2 Node: IIT Delhi (Clickable) -->
+                    <!-- Stop 02 Node: Ph.D. IIT Delhi (Clickable) -->
                     <g onclick="selectJourney('phd')" class="cursor-pointer">
-                        <circle cx="530" cy="72" r="22" fill="#334155" stroke="#ffffff" stroke-width="4" />
-                        <text x="530" y="77" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">02</text>
+                        <circle cx="520" cy="94" r="21" fill="#334155" stroke="#ffffff" stroke-width="4" />
+                        <text x="520" y="99" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">02</text>
+                        <rect x="448" y="122" width="144" height="23" rx="11.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                        <text x="520" y="137" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Ph.D. IIT Delhi (2020–26)</text>
                     </g>
 
-                    <!-- Milestone Marker 2->3: Patents, Cover & Talks -->
-                    <circle cx="705" cy="114" r="7" fill="#334155" stroke="#ffffff" stroke-width="2.5" />
-                    <rect x="613" y="126" width="184" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
-                    <text x="705" y="140.5" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">7 Papers &bull; 2 Patents &bull; 2 Talks</text>
+                    <!-- Milestone Dot 2->3: Publications & Patents -->
+                    <g>
+                        <circle cx="685" cy="68" r="7.5" fill="#1e293b" stroke="#ffffff" stroke-width="2.5" />
+                        <rect x="595" y="30" width="180" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                        <text x="685" y="44.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">7 Papers &bull; 2 Patents &bull; Cover</text>
+                    </g>
 
-                    <!-- Stop 3 Node: Akashalabdhi (Clickable) -->
+                    <!-- Stop 03 Node: Head of R&D (Clickable) -->
                     <g onclick="selectJourney('rd')" class="cursor-pointer">
-                        <circle cx="880" cy="72" r="22" fill="#1e293b" stroke="#ffffff" stroke-width="4" />
-                        <text x="880" y="77" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">03</text>
+                        <circle cx="855" cy="60" r="22" fill="#0f172a" stroke="#ffffff" stroke-width="4" />
+                        <text x="855" y="65" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">03</text>
+                        <rect x="772" y="90" width="166" height="23" rx="11.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+                        <text x="855" y="105" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Head of R&amp;D &bull; Akashalabdhi</text>
                     </g>
 
                     <!-- Upcoming Events Symbol (Clickable - Opens Panel Only When Clicked) -->
                     <g id="upcomingRoadTrigger" onclick="toggleUpcomingEvents()" role="button" tabindex="0" class="cursor-pointer group">
                         <title>Click to view Upcoming Events</title>
-                        <circle cx="1044" cy="72" r="25" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
-                        <circle cx="1044" cy="72" r="19" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" />
+                        <circle cx="1038" cy="38" r="24" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
+                        <circle cx="1038" cy="38" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
                         <!-- Star / Milestone Spark Symbol -->
-                        <path d="M1044 60 L1047.2 68.4 L1056 69.2 L1049.2 74.9 L1051.4 83.5 L1044 78.6 L1036.6 83.5 L1038.8 74.9 L1032 69.2 L1040.8 68.4 Z" fill="#1e293b" />
-                        <rect x="999" y="106" width="90" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
-                        <text x="1044" y="120.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">Upcoming &rarr;</text>
+                        <path d="M1038 26.5 L1041.1 34.4 L1049.5 35.1 L1043 40.6 L1045 48.8 L1038 44.1 L1031 48.8 L1033 40.6 L1026.5 35.1 L1034.9 34.4 Z" fill="#0f172a" />
+                        <rect x="987" y="70" width="102" height="23" rx="11.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+                        <text x="1038" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Upcoming &rarr;</text>
                     </g>
                 </svg>
             </div>
